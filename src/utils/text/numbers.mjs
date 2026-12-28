@@ -10,7 +10,7 @@ function addCommas(digits) {
 
 export function extractNumbers(text) {
   const matches = String(text ?? "").match(
-    /(?:(?<![\p{L}\p{M}\p{N}])-)?\d+(?:\.\d+)?/gu
+    /(?:(?<![\p{L}\p{M}\p{N}])-)?(?:\d{1,3}(?:,\d{3})+(?!\d)|\d+)(?:\.\d+)?/gu
   );
   return matches ? matches.join(" ") : "";
 }
