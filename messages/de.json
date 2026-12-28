@@ -1,4 +1,6 @@
 {
+  "tools.invalidBase64": "Ungültige Base64-Eingabe. Prüfe die Zeichen und das Padding.",
+  "tools.invalidUtf8": "Die dekodierten Daten sind kein gültiger UTF-8-Text.",
   "nav.changeCase": "Groß-/Kleinschreibung",
   "nav.edit": "Bearbeiten",
   "nav.generate": "Erzeugen",
