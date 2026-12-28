@@ -1,4 +1,6 @@
 {
+  "tools.invalidBase64": "Base64 invalide. Vérifiez les caractères et le remplissage.",
+  "tools.invalidUtf8": "Les données décodées ne sont pas du texte UTF-8 valide.",
   "nav.changeCase": "Changer la casse",
   "nav.edit": "Éditer",
   "nav.generate": "Générer",

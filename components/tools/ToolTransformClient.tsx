@@ -7,6 +7,7 @@ import { getPrimaryTextStats } from "@/src/utils/text/getPrimaryTextStats";
 import { getToolById } from "@/src/features/tools/registry";
 import { useUndoRedoReducer } from "@/src/hooks/useUndoRedoReducer";
 import InputTextarea from "@/components/ui/input-textarea";
+import { useI18n } from "@/components/i18n/I18nProvider";
 
 type TransformState = { inputText: string; outputText: string };
 
@@ -53,6 +54,7 @@ export default function ToolTransformClient({
   description?: string;
 }) {
   const tool = useMemo(() => getToolById(toolId), [toolId]);
+  const { t } = useI18n();
   const [error, setError] = useState<string | null>(null);
 
   const { state, dispatch, undo, redo, canUndo, canRedo } = useUndoRedoReducer(
@@ -88,6 +90,7 @@ export default function ToolTransformClient({
       const result = await tool.execute(
         { inputText, outputText },
         {
+          t,
           prompt: (message: string) => window.prompt(message),
           showAlert: (message: string) => setError(message),
           clipboard: navigator.clipboard,
@@ -102,7 +105,7 @@ export default function ToolTransformClient({
     } catch (e) {
       setError("Tool execution failed.");
     }
-  }, [dispatch, inputText, outputText, tool, toolId]);
+  }, [dispatch, inputText, outputText, t, tool, toolId]);
 
   const copyOutput = useCallback(async () => {
     if (!outputText.trim()) return;

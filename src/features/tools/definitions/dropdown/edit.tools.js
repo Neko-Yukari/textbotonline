@@ -16,8 +16,6 @@ import {
   rotate13Deg,
   encodeUri,
   decodeUri,
-  base64Enode,
-  base64Decode,
   addPrefix,
   addSuffix,
   extractText,
@@ -30,6 +28,7 @@ import {
   unixToTime,
 } from "number-pro";
 import { addLineNumbers } from "../../../../utils/text/addLineNumbers";
+import { decodeBase64, encodeBase64 } from "../../../../utils/text/base64.mjs";
 import {
   sortLinesCaseInsensitive,
   sortLinesCaseSensitive,
@@ -324,7 +323,7 @@ const tools = [
     requiresInput: true,
     applyTo: "outputOnly",
     transitions: { output: true },
-    execute: ({ inputText }) => base64Enode(inputText),
+    execute: ({ inputText }) => encodeBase64(inputText),
   },
   {
     id: "base64Decode",
@@ -337,7 +336,26 @@ const tools = [
     requiresInput: true,
     applyTo: "outputOnly",
     transitions: { output: true },
-    execute: ({ inputText }) => base64Decode(inputText),
+    execute: ({ inputText }, runtime) => {
+      try {
+        return decodeBase64(inputText);
+      } catch (error) {
+        if (error.name === "InvalidCharacterError") {
+          runtime.showAlert(
+            runtime.t?.("tools.invalidBase64") ?? "Invalid Base64 input.",
+            "error"
+          );
+        } else if (error instanceof TypeError) {
+          runtime.showAlert(
+            runtime.t?.("tools.invalidUtf8") ?? "The decoded data is not valid UTF-8 text.",
+            "error"
+          );
+        } else {
+          throw error;
+        }
+        return null;
+      }
+    },
   },
   {
     id: "unixToDate",

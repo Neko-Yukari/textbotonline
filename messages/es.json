@@ -1,4 +1,6 @@
 {
+  "tools.invalidBase64": "Entrada Base64 no válida. Revisa los caracteres y el relleno.",
+  "tools.invalidUtf8": "Los datos decodificados no son texto UTF-8 válido.",
   "nav.changeCase": "Cambiar mayúsculas/minúsculas",
   "nav.edit": "Editar",
   "nav.generate": "Generar",
